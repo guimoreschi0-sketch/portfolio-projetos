@@ -122,3 +122,101 @@ Inventário preliminar consolidado em 07/12/2026. Não representa confirmação 
 2. Confirmar se FIS-004 e FIS-005 são módulos de FIS-001.
 3. Definir arquitetura de XML-001 e XML-002.
 4. Atualizar estados somente após inspeção e teste dos arquivos.
+
+## Projetos incorporados do inventário Claude
+
+Foram incorporados 22 registros novos. Os detalhes abaixo refletem o inventário exportado, não uma recuperação ou validação dos códigos-fonte.
+
+### FIS-008 — Organizador de PDFs de NFS-e
+- Organiza PDFs por ano, filial, mês, dia ou lote. O inventário Claude descreve uma variante em navegador (PRJ-002) e outra para pastas de rede (PRJ-003); foram consolidadas provisoriamente por possível duplicidade. Código não recuperado.
+- **Código-fonte:** não recuperado nesta importação.
+
+### FIS-009 — Relatório de NFS-e a partir de PDFs
+- Processa PDFs das pastas de lançamento e validação e gera relatórios de conferência em Excel. Relacionado ao relatório XML FIS-002, mas usa outra fonte de entrada.
+- **Código-fonte:** não recuperado nesta importação.
+
+### FIS-010 — Cruzamento de NFS-e com e-mails do Outlook
+- Cruza números de NFS-e de planilhas com arquivos MSG do Outlook e gera relatórios formatados. Status não confirmado.
+- **Código-fonte:** não recuperado nesta importação.
+
+### FIS-011 — Automação do DANFEView com PyAutoGUI e OCR
+- Automatiza consultas repetitivas na interface do DANFEView usando reconhecimento de tela e OCR.
+- **Código-fonte:** não recuperado nesta importação.
+
+### FIS-012 — Monitor de tela com OCR para dados fiscais
+- Monitora a tela e extrai campos fiscais para Excel/CSV. Status e código não confirmados.
+- **Código-fonte:** não recuperado nesta importação.
+
+### FIS-013 — RPA para confirmação de pop-ups de ICMS
+- Automatiza a confirmação de pop-ups de ICMS em visualizador de documentos fiscais. Status e código não confirmados.
+- **Código-fonte:** não recuperado nesta importação.
+
+### FIS-014 — Monitor de bonificações
+- Monitora bonificações em sistema web por automação de navegador. Parcialmente implementado segundo o inventário importado.
+- **Código-fonte:** não recuperado nesta importação.
+
+### FIS-015 — Consulta de retenções por código de serviço
+- Consulta uma base JSON local de fornecedores por código de serviço e exibe informações de retenção tributária.
+- **Código-fonte:** não recuperado nesta importação.
+
+### XML-003 — Localizador de XML de CT-e por chave de acesso
+- Lê chaves em planilhas e localiza XMLs correspondentes dentro de ZIPs, inclusive com busca por CT-e complementar.
+- **Código-fonte:** não recuperado nesta importação.
+
+### XML-004 — Comparação de CT-e com planilhas de referência
+- Compara resultados de consultas do DANFEView com arquivos de referência de frete.
+- **Código-fonte:** não recuperado nesta importação.
+
+### EXC-002 — Extração de grupo de UF em descrições de ICMS
+- Macro VBA para identificar o grupo associado a uma UF em descrições de ICMS/ST e extrair os dados para novas colunas.
+- **Código-fonte:** não recuperado nesta importação.
+
+### EXC-003 — Cobrança de rastreio às transportadoras
+- Macro VBA para enviar cobranças de posição de entregas via Outlook a partir de planilha Excel.
+- **Código-fonte:** não recuperado nesta importação.
+
+### EXC-004 — Tratamento de planilha de compras com Google Apps Script
+- Automatiza o tratamento da aba ativa do Google Sheets usando dados da aba COMPRAS.
+- **Código-fonte:** não recuperado nesta importação.
+
+### EXC-005 — Movimentação automática de parceiros para FINALIZADOS
+- Move registros de CADASTROS para FINALIZADOS quando o código do parceiro é preenchido, evitando duplicidade.
+- **Código-fonte:** não recuperado nesta importação.
+
+### EXC-006 — Macro VBA db1 para limpeza de relatório fiscal
+- Ordena, formata e limpa dados de relatórios fiscais no Excel.
+- **Código-fonte:** não recuperado nesta importação.
+
+### FIS-016 — Consulta de CNPJs e regime tributário
+- Consulta APIs públicas para obter razão social, situação cadastral e enquadramento tributário de CNPJs.
+- **Código-fonte:** não recuperado nesta importação.
+
+### AUT-001 — Consolidador de folha de pagamentos com OCR Gemini
+- Aplicação HTML/JavaScript que consolida dados de PDFs de folha usando visão da API Gemini e validações cruzadas.
+- **Código-fonte:** não recuperado nesta importação.
+
+### AUT-002 — Auditoria recorrente da caixa de entrada do Gmail
+- Classifica e-mails do Gmail em sete tipos e prepara resumo HTML por cenário no Make.
+- **Código-fonte:** não recuperado nesta importação.
+
+### AUT-003 — Monitoramento diário de tarefas fiscais no Notion
+- Consulta tarefas abertas no Notion e envia resumos diários em HTML por e-mail via Make.
+- **Código-fonte:** não recuperado nesta importação.
+
+### IA-005 — Gemini Ruby SDK Agent v2.1
+- Projeto planejado de SDK/agente Ruby para Gemini, com PRD, especificação RSpec e blueprint mencionados, ainda não recuperados.
+- **Código-fonte:** não recuperado nesta importação.
+
+### AUT-004 — Reordenador de arquivos e pastas MP3
+- Script Python para renumerar arquivos e pastas MP3 com zeros à esquerda no Windows.
+- **Código-fonte:** não recuperado nesta importação.
+
+### OUT-001 — Guia de bolso de periodontia
+- Cartões de referência em PDF para impressão, baseados na classificação periodontal de 2017/2018. Material fora do foco fiscal/tecnologia; permanência pública deve ser decidida.
+- **Código-fonte:** não recuperado nesta importação.
+
+### Consolidações e equivalências identificadas
+- Claude PRJ-001 foi identificado como equivalente ao FIS-001 (Downloader de NFS-e pelo ADN); informações consolidadas no registro existente.
+- Claude PRJ-012 foi identificado como equivalente ao XML-002 (Base de dados de CT-e); informações consolidadas no registro existente.
+- Claude PRJ-002 e PRJ-003 descrevem organizadores de PDFs de NFS-e com possível sobreposição. Foram reunidos provisoriamente em FIS-008, pendente de inspeção dos códigos.
+- Os demais registros receberam IDs permanentes do catálogo central; os IDs PRJ-### do inventário Claude são mantidos apenas no relatório de migração.

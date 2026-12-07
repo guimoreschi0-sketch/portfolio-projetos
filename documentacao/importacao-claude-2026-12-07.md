@@ -6,11 +6,11 @@
 
 ## Resultado
 
-- Registros revisados na origem: **25**.
-- Novos registros adicionados ao catálogo central: **22**.
+- Registros revisados na origem: **24** (um registro excluído a pedido do usuário).
+- Novos registros adicionados ao catálogo central: **21**.
 - Registros consolidados como equivalentes: **2**.
 - Registros provisoriamente agrupados por possível duplicidade: **2** (um único registro central).
-- Total no catálogo central após integração: **36**.
+- Total no catálogo central após integração: **35**.
 - Código-fonte importado: **nenhum**. A origem documentava os códigos como não recuperados.
 
 ## Mapeamento
@@ -41,16 +41,14 @@
 | PRJ-022 | AUT-003 | NOVO — monitoramento de tarefas Notion |
 | PRJ-023 | IA-005 | NOVO — Gemini Ruby SDK Agent |
 | PRJ-024 | AUT-004 | NOVO — reordenador de MP3 |
-| PRJ-025 | OUT-001 | NOVO — guia de bolso de periodontia |
 
 ## Limitações e pendências
 
 1. Os registros foram importados como documentação de inventário, não como prova de código funcional.
 2. A equivalência entre PRJ-012 e XML-002 deve ser reavaliada quando os arquivos do importador SQLite forem recuperados; o registro central foi enriquecido, não substituído por código.
 3. PRJ-002 e PRJ-003 podem ser versões da mesma ferramenta ou projetos separados. Permanecem agrupados até inspeção dos arquivos.
-4. O guia de periodontia é um item fora do foco principal de automação fiscal/tecnologia; sua permanência no repositório público deve ser decidida pelo usuário.
-5. O inventário Claude contém scripts de busca lexical e validação baseados em outro esquema de IDs/JSON. Eles não foram copiados, pois exigem adaptação ao esquema atual antes de uso.
-6. Não foram importados arquivos `.git`, credenciais, dados reais, XMLs, PDFs fiscais, planilhas ou bancos de dados.
+4. O inventário Claude contém scripts de busca lexical e validação baseados em outro esquema de IDs/JSON. Eles não foram copiados, pois exigem adaptação ao esquema atual antes de uso.
+5. Não foram importados arquivos `.git`, credenciais, dados reais, XMLs, PDFs fiscais, planilhas ou bancos de dados.
 
 ## Próxima revisão recomendada
 

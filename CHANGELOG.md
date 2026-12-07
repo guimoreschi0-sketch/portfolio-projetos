@@ -15,3 +15,9 @@
 - PRJ-002 e PRJ-003 foram reunidos provisoriamente em FIS-008 por possível duplicidade, pendente de recuperação dos códigos.
 - Atualizados catálogo legível e projetos.json; total de 35 registros.
 - Nenhum código-fonte, dado fiscal real ou credencial foi importado.
+
+## 2026-12-07 — Sanitização de informações operacionais
+- Generalizadas referências a sistemas, estruturas de diretórios, cadastros e fluxos corporativos específicos no catálogo público.
+- Removida a identificação nominal da organização do projeto FIS-004.
+- Preservados os objetivos técnicos, tecnologias relevantes, IDs, relações e estados dos projetos.
+- Nenhum código-fonte, credencial ou dado fiscal foi adicionado.

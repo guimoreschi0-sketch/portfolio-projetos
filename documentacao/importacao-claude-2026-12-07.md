@@ -52,4 +52,4 @@
 
 ## Próxima revisão recomendada
 
-Recuperar os códigos-fonte prioritários, comparar os organizadores PRJ-002/PRJ-003 e confirmar o escopo do guia de periodontia. Executar a GitHub Action após a publicação e verificar o resultado na aba Actions.
+Recuperar os códigos-fonte prioritários e comparar os organizadores PRJ-002/PRJ-003.

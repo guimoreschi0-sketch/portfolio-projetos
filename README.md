@@ -20,4 +20,4 @@ Antes de cadastrar um projeto, consulte o catálogo e siga INSTRUCOES_IA.md. Com
 
 ## Inventário
 
-O catálogo contém **36 projetos** após a integração de inventários de diferentes assistentes. A importação do Claude adicionou 22 registros e consolidou dois equivalentes; nenhum código-fonte foi publicado nessa etapa.
+O catálogo contém **35 projetos** após a integração de inventários de diferentes assistentes. A importação do Claude adicionou 21 registros e consolidou dois equivalentes; nenhum código-fonte foi publicado nessa etapa.

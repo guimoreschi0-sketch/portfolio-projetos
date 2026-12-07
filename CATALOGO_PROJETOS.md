@@ -211,10 +211,6 @@ Foram incorporados 22 registros novos. Os detalhes abaixo refletem o inventário
 - Script Python para renumerar arquivos e pastas MP3 com zeros à esquerda no Windows.
 - **Código-fonte:** não recuperado nesta importação.
 
-### OUT-001 — Guia de bolso de periodontia
-- Cartões de referência em PDF para impressão, baseados na classificação periodontal de 2017/2018. Material fora do foco fiscal/tecnologia; permanência pública deve ser decidida.
-- **Código-fonte:** não recuperado nesta importação.
-
 ### Consolidações e equivalências identificadas
 - Claude PRJ-001 foi identificado como equivalente ao FIS-001 (Downloader de NFS-e pelo ADN); informações consolidadas no registro existente.
 - Claude PRJ-012 foi identificado como equivalente ao XML-002 (Base de dados de CT-e); informações consolidadas no registro existente.

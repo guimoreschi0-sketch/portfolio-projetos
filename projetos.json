@@ -467,17 +467,6 @@
       "related": [],
       "evidence": "Inventário exportado do portfólio Claude; código não recuperado.",
       "next_step": "Recuperar script e validar ordenação, colisões de nomes e modo de simulação antes de renomear."
-    },
-    {
-      "id": "OUT-001",
-      "name": "Guia de bolso de periodontia",
-      "category": "outros",
-      "development_status": "funcional em desenvolvimento",
-      "code_status": "PDF e editáveis não recuperados",
-      "summary": "Cartões de referência em PDF para impressão e plastificação, baseados na classificação periodontal de 2017/2018.",
-      "related": [],
-      "evidence": "Inventário exportado do portfólio Claude; documentação registra versão 2 avaliada e ajustes solicitados para versão 3, mas os arquivos não foram recuperados.",
-      "next_step": "Decidir se o material deve permanecer no portfólio público e recuperar os arquivos; validar conteúdo com a fonte técnica original."
     }
   ]
 }

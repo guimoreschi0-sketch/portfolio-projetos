@@ -8,7 +8,7 @@ Inventário preliminar consolidado em 07/12/2026. Não representa confirmação 
 - **Desenvolvimento:** funcional em desenvolvimento.
 - **Código:** mencionado mas não recuperado.
 - **Objetivo:** consultar e armazenar documentos NFS-e do Ambiente de Dados Nacional, com carga histórica e atualização incremental por NSU.
-- **Escopo conhecido:** certificado A1 no repositório do Windows; curl/Schannel; controle de NSU por filial; validação Base64/GZIP/XML; organização por data de emissão; deduplicação; tratamento de eventos; logs, retries e detecção de documentos retroativos.
+- **Escopo conhecido:** autenticação por certificado digital; comunicação HTTP; controle incremental de NSU; validação Base64/GZIP/XML; organização por data de emissão; deduplicação; tratamento de eventos; logs, tentativas automáticas e detecção de documentos retroativos.
 - **Limitação:** código discutido em conversas não foi recuperado. Revalidar antes de publicar.
 - **Relacionados:** FIS-002, FIS-003, FIS-004, FIS-005.
 
@@ -28,32 +28,32 @@ Inventário preliminar consolidado em 07/12/2026. Não representa confirmação 
 - **Limitação:** independência real precisa ser verificada, pois foram discutidas dependências com funções do downloader.
 - **Relacionados:** FIS-001, FIS-002.
 
-### FIS-004 — Classificação do papel da DICOMP em NFS-e
+### FIS-004 — Classificação da participação de uma empresa em NFS-e
 - **Desenvolvimento:** em desenvolvimento.
 - **Código:** mencionado mas não recuperado.
-- **Objetivo:** classificar documentos conforme participação da empresa como tomadora, prestadora ou nenhuma das duas.
+- **Objetivo:** identificar a participação de cada parte no documento como tomadora, prestadora ou nenhuma das duas.
 - **Limitação:** autonomia como projeto ainda incerta; pode ser módulo do ecossistema NFS-e.
 - **Relacionados:** FIS-001, FIS-002, FIS-003.
 
 ### FIS-005 — Organização de documentos NFS-e por emissão
 - **Desenvolvimento:** parcialmente implementado / escopo a confirmar.
 - **Código:** mencionado mas não recuperado.
-- **Objetivo:** organizar documentos por filial e data de emissão.
+- **Objetivo:** organizar documentos por unidade e data de emissão.
 - **Limitação:** pode ser funcionalidade incorporada ao downloader; não contar como projeto independente sem confirmação.
 - **Relacionado:** FIS-001.
 
 ### FIS-006 — Conferência de notas fiscais de entrada entre fontes
 - **Desenvolvimento:** em desenvolvimento.
 - **Código:** mencionado mas não recuperado.
-- **Objetivo:** comparar dados do sistema interno com informações do Portal Nacional.
+- **Objetivo:** comparar dados de um sistema de gestão com informações do Portal Nacional.
 - **Tecnologia:** Excel e Power Query.
 - **Regras discutidas:** chave de comparação com identificação fiscal e número da nota; tratamento de zeros à esquerda; preparação de planilha com linhas iniciais não tabulares.
 - **Limitação:** arquivo e consulta não recuperados.
 
-### FIS-007 — Diagnóstico de certificado digital A1
+### FIS-007 — Diagnóstico de certificado digital no Windows
 - **Desenvolvimento:** experimental / diagnóstico.
 - **Código:** mencionado mas não recuperado.
-- **Objetivo:** diagnosticar certificado no Windows, provedor, contêiner e presença de chave privada.
+- **Objetivo:** diagnosticar a configuração e a disponibilidade de certificado digital no Windows, sem expor material criptográfico.
 - **Limitação:** confirmar se é ferramenta reutilizável ou script pontual. Nunca armazenar material secreto.
 - **Relacionado:** FIS-001.
 
@@ -128,19 +128,19 @@ Inventário preliminar consolidado em 07/12/2026. Não representa confirmação 
 Foram incorporados 22 registros novos. Os detalhes abaixo refletem o inventário exportado, não uma recuperação ou validação dos códigos-fonte.
 
 ### FIS-008 — Organizador de PDFs de NFS-e
-- Organiza PDFs por ano, filial, mês, dia ou lote. O inventário Claude descreve uma variante em navegador (PRJ-002) e outra para pastas de rede (PRJ-003); foram consolidadas provisoriamente por possível duplicidade. Código não recuperado.
+- Organiza PDFs em uma estrutura padronizada por período, unidade ou lote. O inventário Claude descreve uma variante em navegador (PRJ-002) e outra para diretórios compartilhados (PRJ-003); foram consolidadas provisoriamente por possível duplicidade. Código não recuperado.
 - **Código-fonte:** não recuperado nesta importação.
 
 ### FIS-009 — Relatório de NFS-e a partir de PDFs
-- Processa PDFs das pastas de lançamento e validação e gera relatórios de conferência em Excel. Relacionado ao relatório XML FIS-002, mas usa outra fonte de entrada.
+- Processa PDFs de diferentes origens documentais e gera relatórios de conferência em Excel. Relacionado ao relatório XML FIS-002, mas utiliza outra fonte de entrada.
 - **Código-fonte:** não recuperado nesta importação.
 
 ### FIS-010 — Cruzamento de NFS-e com e-mails do Outlook
-- Cruza números de NFS-e de planilhas com arquivos MSG do Outlook e gera relatórios formatados. Status não confirmado.
+- Cruza números de NFS-e registrados em planilhas com mensagens exportadas do Outlook e gera relatórios formatados. Status não confirmado.
 - **Código-fonte:** não recuperado nesta importação.
 
-### FIS-011 — Automação do DANFEView com PyAutoGUI e OCR
-- Automatiza consultas repetitivas na interface do DANFEView usando reconhecimento de tela e OCR.
+### FIS-011 — Automação de visualizador fiscal com PyAutoGUI e OCR
+- Automatiza consultas repetitivas em uma interface de visualização de documentos fiscais usando reconhecimento de tela e OCR.
 - **Código-fonte:** não recuperado nesta importação.
 
 ### FIS-012 — Monitor de tela com OCR para dados fiscais
@@ -148,15 +148,15 @@ Foram incorporados 22 registros novos. Os detalhes abaixo refletem o inventário
 - **Código-fonte:** não recuperado nesta importação.
 
 ### FIS-013 — RPA para confirmação de pop-ups de ICMS
-- Automatiza a confirmação de pop-ups de ICMS em visualizador de documentos fiscais. Status e código não confirmados.
+- Automatiza interações com avisos de validação tributária em uma interface de documentos fiscais. Status e código não confirmados.
 - **Código-fonte:** não recuperado nesta importação.
 
-### FIS-014 — Monitor de bonificações
-- Monitora bonificações em sistema web por automação de navegador. Parcialmente implementado segundo o inventário importado.
+### FIS-014 — Monitor de informações comerciais
+- Monitora informações comerciais em sistema web por automação de navegador. Parcialmente implementado segundo o inventário importado.
 - **Código-fonte:** não recuperado nesta importação.
 
 ### FIS-015 — Consulta de retenções por código de serviço
-- Consulta uma base JSON local de fornecedores por código de serviço e exibe informações de retenção tributária.
+- Consulta uma base JSON local de cadastros por código de serviço e exibe informações de retenção tributária.
 - **Código-fonte:** não recuperado nesta importação.
 
 ### XML-003 — Localizador de XML de CT-e por chave de acesso
@@ -164,23 +164,23 @@ Foram incorporados 22 registros novos. Os detalhes abaixo refletem o inventário
 - **Código-fonte:** não recuperado nesta importação.
 
 ### XML-004 — Comparação de CT-e com planilhas de referência
-- Compara resultados de consultas do DANFEView com arquivos de referência de frete.
+- Compara resultados de consultas em uma interface de documentos fiscais com arquivos de referência logística.
 - **Código-fonte:** não recuperado nesta importação.
 
 ### EXC-002 — Extração de grupo de UF em descrições de ICMS
 - Macro VBA para identificar o grupo associado a uma UF em descrições de ICMS/ST e extrair os dados para novas colunas.
 - **Código-fonte:** não recuperado nesta importação.
 
-### EXC-003 — Cobrança de rastreio às transportadoras
-- Macro VBA para enviar cobranças de posição de entregas via Outlook a partir de planilha Excel.
+### EXC-003 — Automação de solicitações de atualização logística
+- Macro VBA para enviar solicitações de atualização logística por e-mail, acionadas a partir de uma planilha Excel.
 - **Código-fonte:** não recuperado nesta importação.
 
 ### EXC-004 — Tratamento de planilha de compras com Google Apps Script
-- Automatiza o tratamento da aba ativa do Google Sheets usando dados da aba COMPRAS.
+- Automatiza o tratamento da aba ativa do Google Sheets usando dados de uma aba de referência.
 - **Código-fonte:** não recuperado nesta importação.
 
-### EXC-005 — Movimentação automática de parceiros para FINALIZADOS
-- Move registros de CADASTROS para FINALIZADOS quando o código do parceiro é preenchido, evitando duplicidade.
+### EXC-005 — Movimentação automática de registros entre planilhas
+- Move registros entre abas de uma planilha quando um campo de identificação é preenchido, preservando dados e evitando duplicidade.
 - **Código-fonte:** não recuperado nesta importação.
 
 ### EXC-006 — Macro VBA db1 para limpeza de relatório fiscal
@@ -196,11 +196,11 @@ Foram incorporados 22 registros novos. Os detalhes abaixo refletem o inventário
 - **Código-fonte:** não recuperado nesta importação.
 
 ### AUT-002 — Auditoria recorrente da caixa de entrada do Gmail
-- Classifica e-mails do Gmail em sete tipos e prepara resumo HTML por cenário no Make.
+- Classifica e-mails do Gmail por regras configuráveis e prepara resumos HTML automatizados via Make.
 - **Código-fonte:** não recuperado nesta importação.
 
 ### AUT-003 — Monitoramento diário de tarefas fiscais no Notion
-- Consulta tarefas abertas no Notion e envia resumos diários em HTML por e-mail via Make.
+- Consulta registros de tarefas no Notion e envia resumos periódicos em HTML por e-mail via Make.
 - **Código-fonte:** não recuperado nesta importação.
 
 ### IA-005 — Gemini Ruby SDK Agent v2.1

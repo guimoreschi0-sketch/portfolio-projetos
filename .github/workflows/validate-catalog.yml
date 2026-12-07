@@ -1,0 +1,44 @@
+name: Validate project catalog
+
+on:
+  push:
+    paths:
+      - "projetos.json"
+      - "CATALOGO_PROJETOS.md"
+      - ".github/workflows/validate-catalog.yml"
+  pull_request:
+    paths:
+      - "projetos.json"
+      - "CATALOGO_PROJETOS.md"
+      - ".github/workflows/validate-catalog.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JSON and project references
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("projetos.json").read_text(encoding="utf-8"))
+          assert data.get("schema_version") == 1
+          projects = data.get("projects")
+          assert isinstance(projects, list) and projects
+          ids = [p["id"] for p in projects]
+          assert len(ids) == len(set(ids)), "IDs duplicados"
+          required = {"id", "name", "category", "development_status", "code_status", "summary", "evidence", "next_step"}
+          for p in projects:
+              missing = required - p.keys()
+              assert not missing, f'{p.get("id")}: campos ausentes {sorted(missing)}'
+          known = set(ids)
+          for p in projects:
+              unknown = set(p.get("related", [])) - known
+              assert not unknown, f'{p["id"]}: referências inexistentes {sorted(unknown)}'
+          print(f"OK: {len(projects)} projetos; IDs únicos e relações válidas.")
+          PY

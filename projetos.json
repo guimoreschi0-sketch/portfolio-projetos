@@ -3,19 +3,481 @@
   "last_inventory_review": "2026-12-07",
   "source_of_truth": "GitHub repository",
   "projects": [
-    {"id":"FIS-001","name":"Downloader de NFS-e pelo ADN","category":"fiscal","development_status":"funcional em desenvolvimento","code_status":"mencionado mas não recuperado","summary":"Consulta e armazenamento de documentos NFS-e do ADN com carga histórica e atualização incremental por NSU.","related":["FIS-002","FIS-003","FIS-004","FIS-005"],"evidence":"Histórico de conversas; fonte não recuperada nesta publicação.","next_step":"Recuperar o código, sanitizar configurações e revalidar testes."},
-    {"id":"FIS-002","name":"Relatório fiscal de NFS-e via XML","category":"fiscal","development_status":"funcional em desenvolvimento","code_status":"mencionado mas não recuperado","summary":"Relatório fiscal a partir de XMLs locais, distinguindo emissão e competência e associando eventos.","related":["FIS-001","FIS-003","FIS-004"],"evidence":"Histórico de conversas; fonte e saída de referência não recuperadas.","next_step":"Recuperar script e validar regras de período e eventos."},
-    {"id":"FIS-003","name":"Auditoria de integridade de NFS-e","category":"fiscal","development_status":"parcialmente implementado","code_status":"mencionado mas não recuperado","summary":"Auditoria de divergências entre documentos ADN e acervo local, com relatórios e sem alteração dos documentos.","related":["FIS-001","FIS-002"],"evidence":"Histórico de conversas sobre rotina e dependências.","next_step":"Recuperar módulo e verificar dependências e execução independente."},
-    {"id":"FIS-004","name":"Classificação do papel da DICOMP em NFS-e","category":"fiscal","development_status":"em desenvolvimento","code_status":"mencionado mas não recuperado","summary":"Classificação de documentos conforme participação como tomadora, prestadora ou nenhuma das duas.","related":["FIS-001","FIS-002","FIS-003"],"evidence":"Requisitos discutidos; autonomia como projeto incerta.","next_step":"Confirmar se é módulo ou ferramenta autônoma."},
-    {"id":"FIS-005","name":"Organização de documentos NFS-e por emissão","category":"fiscal","development_status":"parcialmente implementado","code_status":"mencionado mas não recuperado","summary":"Organização de documentos por filial e data de emissão.","related":["FIS-001"],"evidence":"Funcionalidade discutida no contexto do downloader; autonomia incerta.","next_step":"Confirmar se permanece como projeto ou módulo."},
-    {"id":"FIS-006","name":"Conferência de notas fiscais de entrada entre fontes","category":"fiscal","development_status":"em desenvolvimento","code_status":"mencionado mas não recuperado","summary":"Comparação entre sistema interno e Portal Nacional usando Excel e Power Query.","related":[],"evidence":"Histórico de planilha e regras; arquivo não recuperado.","next_step":"Recuperar planilha e documentar consulta e critérios."},
-    {"id":"FIS-007","name":"Diagnóstico de certificado digital A1","category":"fiscal","development_status":"experimental","code_status":"mencionado mas não recuperado","summary":"Diagnóstico de certificado no Windows, provedor, contêiner e chave privada.","related":["FIS-001"],"evidence":"Histórico de script; fonte não recuperada.","next_step":"Confirmar utilidade e recuperar versão sanitizada, se aplicável."},
-    {"id":"XML-001","name":"Base fiscal estruturada de XML","category":"dados","development_status":"planejado","code_status":"não identificado","summary":"Base consultável de documentos XML fiscais, com estrutura e consultas semelhantes a SQL.","related":["XML-002"],"evidence":"Ideia registrada no histórico.","next_step":"Definir escopo documental, esquema, banco e consultas."},
-    {"id":"XML-002","name":"Base de dados de CT-e","category":"dados","development_status":"em desenvolvimento / preparação","code_status":"não identificado","summary":"Base fiscal consultável a partir de arquivos ZIP contendo XMLs de CT-e.","related":["XML-001"],"evidence":"Projeto citado em preparação; código não recuperado.","next_step":"Definir esquema, ingestão, indexação e consultas."},
-    {"id":"EXC-001","name":"Extração de dados fiscais de PDF para Excel","category":"produtividade","development_status":"planejado","code_status":"não identificado","summary":"Extração de número, emissão, série, chave e valor de PDFs fiscais para Excel.","related":[],"evidence":"Requisito discutido; implementação não identificada.","next_step":"Definir layouts, OCR e validações."},
-    {"id":"IA-001","name":"MUSE como assistente pessoal","category":"inteligencia-artificial","development_status":"em desenvolvimento / configuração","code_status":"não identificado","summary":"Configuração do MUSE como assistente pessoal com memória, pesquisa, organização e tarefas.","related":["IA-002","IA-003","IA-004"],"evidence":"Histórico de configuração e pesquisa; integrações não confirmadas.","next_step":"Documentar integrações efetivamente ativas e fluxo de memória."},
-    {"id":"IA-002","name":"Memória pessoal independente de IA","category":"inteligencia-artificial","development_status":"planejamento arquitetural","code_status":"não identificado","summary":"Memória portátil acessível por diferentes IAs, independente de modelo/provedor e com custo mínimo.","related":["IA-001","IA-003"],"evidence":"Requisito arquitetural discutido.","next_step":"Comparar arquiteturas de armazenamento, sincronização e acesso."},
-    {"id":"IA-003","name":"Biblioteca de skills interoperáveis para agentes","category":"inteligencia-artificial","development_status":"pesquisa / experimental","code_status":"não identificado","summary":"Pesquisa e adaptação de skills reutilizáveis para agentes de IA.","related":["IA-001","IA-002"],"evidence":"Repositórios e compatibilidade pesquisados; implantação não confirmada.","next_step":"Selecionar skill pequena e testar compatibilidade ponta a ponta."},
-    {"id":"IA-004","name":"Integrações e automações com agentes de IA","category":"inteligencia-artificial","development_status":"pesquisa / planejado","code_status":"não identificado","summary":"Exploração de integrações entre IA, mensageria, planilhas e plataformas de automação.","related":["IA-001","IA-003"],"evidence":"Pesquisa de Gemini API, Telegram, Sheets, Make.com e WAHA; implantação não comprovada.","next_step":"Escolher fluxo mínimo e validar custo, segurança e confiabilidade."}
+    {
+      "id": "FIS-001",
+      "name": "Downloader de NFS-e pelo ADN",
+      "category": "fiscal",
+      "development_status": "funcional em desenvolvimento",
+      "code_status": "mencionado mas não recuperado",
+      "summary": "Consulta e armazenamento de documentos NFS-e do ADN com carga histórica e atualização incremental por NSU.",
+      "related": [
+        "FIS-002",
+        "FIS-003",
+        "FIS-004",
+        "FIS-005",
+        "FIS-008"
+      ],
+      "evidence": "Histórico de conversas; fonte não recuperada nesta publicação.",
+      "next_step": "Recuperar o código, sanitizar configurações e revalidar testes."
+    },
+    {
+      "id": "FIS-002",
+      "name": "Relatório fiscal de NFS-e via XML",
+      "category": "fiscal",
+      "development_status": "funcional em desenvolvimento",
+      "code_status": "mencionado mas não recuperado",
+      "summary": "Relatório fiscal a partir de XMLs locais, distinguindo emissão e competência e associando eventos.",
+      "related": [
+        "FIS-001",
+        "FIS-003",
+        "FIS-004",
+        "FIS-009"
+      ],
+      "evidence": "Histórico de conversas; fonte e saída de referência não recuperadas.",
+      "next_step": "Recuperar script e validar regras de período e eventos."
+    },
+    {
+      "id": "FIS-003",
+      "name": "Auditoria de integridade de NFS-e",
+      "category": "fiscal",
+      "development_status": "parcialmente implementado",
+      "code_status": "mencionado mas não recuperado",
+      "summary": "Auditoria de divergências entre documentos ADN e acervo local, com relatórios e sem alteração dos documentos.",
+      "related": [
+        "FIS-001",
+        "FIS-002"
+      ],
+      "evidence": "Histórico de conversas sobre rotina e dependências.",
+      "next_step": "Recuperar módulo e verificar dependências e execução independente."
+    },
+    {
+      "id": "FIS-004",
+      "name": "Classificação do papel da DICOMP em NFS-e",
+      "category": "fiscal",
+      "development_status": "em desenvolvimento",
+      "code_status": "mencionado mas não recuperado",
+      "summary": "Classificação de documentos conforme participação como tomadora, prestadora ou nenhuma das duas.",
+      "related": [
+        "FIS-001",
+        "FIS-002",
+        "FIS-003"
+      ],
+      "evidence": "Requisitos discutidos; autonomia como projeto incerta.",
+      "next_step": "Confirmar se é módulo ou ferramenta autônoma."
+    },
+    {
+      "id": "FIS-005",
+      "name": "Organização de documentos NFS-e por emissão",
+      "category": "fiscal",
+      "development_status": "parcialmente implementado",
+      "code_status": "mencionado mas não recuperado",
+      "summary": "Organização de documentos por filial e data de emissão.",
+      "related": [
+        "FIS-001"
+      ],
+      "evidence": "Funcionalidade discutida no contexto do downloader; autonomia incerta.",
+      "next_step": "Confirmar se permanece como projeto ou módulo."
+    },
+    {
+      "id": "FIS-006",
+      "name": "Conferência de notas fiscais de entrada entre fontes",
+      "category": "fiscal",
+      "development_status": "em desenvolvimento",
+      "code_status": "mencionado mas não recuperado",
+      "summary": "Comparação entre sistema interno e Portal Nacional usando Excel e Power Query.",
+      "related": [],
+      "evidence": "Histórico de planilha e regras; arquivo não recuperado.",
+      "next_step": "Recuperar planilha e documentar consulta e critérios."
+    },
+    {
+      "id": "FIS-007",
+      "name": "Diagnóstico de certificado digital A1",
+      "category": "fiscal",
+      "development_status": "experimental",
+      "code_status": "mencionado mas não recuperado",
+      "summary": "Diagnóstico de certificado no Windows, provedor, contêiner e chave privada.",
+      "related": [
+        "FIS-001"
+      ],
+      "evidence": "Histórico de script; fonte não recuperada.",
+      "next_step": "Confirmar utilidade e recuperar versão sanitizada, se aplicável."
+    },
+    {
+      "id": "XML-001",
+      "name": "Base fiscal estruturada de XML",
+      "category": "dados",
+      "development_status": "planejado",
+      "code_status": "não identificado",
+      "summary": "Base consultável de documentos XML fiscais, com estrutura e consultas semelhantes a SQL.",
+      "related": [
+        "XML-002"
+      ],
+      "evidence": "Ideia registrada no histórico.",
+      "next_step": "Definir escopo documental, esquema, banco e consultas."
+    },
+    {
+      "id": "XML-002",
+      "name": "Base de dados de CT-e",
+      "category": "dados",
+      "development_status": "em desenvolvimento / preparação",
+      "code_status": "não identificado",
+      "summary": "Base fiscal consultável a partir de arquivos ZIP contendo XMLs de CT-e.",
+      "related": [
+        "XML-001",
+        "XML-003",
+        "XML-004"
+      ],
+      "evidence": "Projeto citado em preparação; código não recuperado.",
+      "next_step": "Definir esquema, ingestão, indexação e consultas."
+    },
+    {
+      "id": "EXC-001",
+      "name": "Extração de dados fiscais de PDF para Excel",
+      "category": "produtividade",
+      "development_status": "planejado",
+      "code_status": "não identificado",
+      "summary": "Extração de número, emissão, série, chave e valor de PDFs fiscais para Excel.",
+      "related": [],
+      "evidence": "Requisito discutido; implementação não identificada.",
+      "next_step": "Definir layouts, OCR e validações."
+    },
+    {
+      "id": "IA-001",
+      "name": "MUSE como assistente pessoal",
+      "category": "inteligencia-artificial",
+      "development_status": "em desenvolvimento / configuração",
+      "code_status": "não identificado",
+      "summary": "Configuração do MUSE como assistente pessoal com memória, pesquisa, organização e tarefas.",
+      "related": [
+        "IA-002",
+        "IA-003",
+        "IA-004"
+      ],
+      "evidence": "Histórico de configuração e pesquisa; integrações não confirmadas.",
+      "next_step": "Documentar integrações efetivamente ativas e fluxo de memória."
+    },
+    {
+      "id": "IA-002",
+      "name": "Memória pessoal independente de IA",
+      "category": "inteligencia-artificial",
+      "development_status": "planejamento arquitetural",
+      "code_status": "não identificado",
+      "summary": "Memória portátil acessível por diferentes IAs, independente de modelo/provedor e com custo mínimo.",
+      "related": [
+        "IA-001",
+        "IA-003"
+      ],
+      "evidence": "Requisito arquitetural discutido.",
+      "next_step": "Comparar arquiteturas de armazenamento, sincronização e acesso."
+    },
+    {
+      "id": "IA-003",
+      "name": "Biblioteca de skills interoperáveis para agentes",
+      "category": "inteligencia-artificial",
+      "development_status": "pesquisa / experimental",
+      "code_status": "não identificado",
+      "summary": "Pesquisa e adaptação de skills reutilizáveis para agentes de IA.",
+      "related": [
+        "IA-001",
+        "IA-002"
+      ],
+      "evidence": "Repositórios e compatibilidade pesquisados; implantação não confirmada.",
+      "next_step": "Selecionar skill pequena e testar compatibilidade ponta a ponta."
+    },
+    {
+      "id": "IA-004",
+      "name": "Integrações e automações com agentes de IA",
+      "category": "inteligencia-artificial",
+      "development_status": "pesquisa / planejado",
+      "code_status": "não identificado",
+      "summary": "Exploração de integrações entre IA, mensageria, planilhas e plataformas de automação.",
+      "related": [
+        "IA-001",
+        "IA-003"
+      ],
+      "evidence": "Pesquisa de Gemini API, Telegram, Sheets, Make.com e WAHA; implantação não comprovada.",
+      "next_step": "Escolher fluxo mínimo e validar custo, segurança e confiabilidade."
+    },
+    {
+      "id": "FIS-008",
+      "name": "Organizador de PDFs de NFS-e",
+      "category": "fiscal",
+      "development_status": "funcional em desenvolvimento / uma variante com status não confirmado",
+      "code_status": "mencionado mas não recuperado",
+      "summary": "Organização de PDFs de NFS-e em estrutura de pastas por ano, filial, mês, dia ou lote, com variantes descritas para navegador e pastas de rede.",
+      "related": [
+        "FIS-009",
+        "FIS-010",
+        "FIS-005"
+      ],
+      "evidence": "Inventário exportado do portfólio Claude; PRJ-002 e PRJ-003 foram consolidados porque o próprio inventário aponta possível duplicidade. Código não recuperado.",
+      "next_step": "Recuperar as duas implementações e confirmar se são versões do mesmo organizador ou ferramentas independentes."
+    },
+    {
+      "id": "FIS-009",
+      "name": "Relatório de NFS-e a partir de PDFs",
+      "category": "fiscal",
+      "development_status": "funcional em desenvolvimento",
+      "code_status": "mencionado mas não recuperado",
+      "summary": "Processamento de PDFs de NFS-e das pastas de lançamento e validação para gerar relatórios de conferência em Excel.",
+      "related": [
+        "FIS-002",
+        "FIS-008",
+        "EXC-001"
+      ],
+      "evidence": "Inventário exportado do portfólio Claude; fonte não recuperada.",
+      "next_step": "Recuperar a aplicação e comparar seu escopo com o relatório XML FIS-002 e a extração genérica EXC-001."
+    },
+    {
+      "id": "FIS-010",
+      "name": "Cruzamento de NFS-e com e-mails do Outlook",
+      "category": "fiscal",
+      "development_status": "status não confirmado",
+      "code_status": "mencionado mas não recuperado",
+      "summary": "Cruzar números de NFS-e de planilhas com arquivos MSG do Outlook e gerar relatórios formatados.",
+      "related": [
+        "FIS-009"
+      ],
+      "evidence": "Inventário exportado do portfólio Claude; detalhes técnicos e fonte não recuperados.",
+      "next_step": "Recuperar código e amostras sintéticas para confirmar formatos de entrada, regras de correspondência e saídas."
+    },
+    {
+      "id": "FIS-011",
+      "name": "Automação do DANFEView com PyAutoGUI e OCR",
+      "category": "fiscal",
+      "development_status": "funcional em desenvolvimento",
+      "code_status": "mencionado mas não recuperado",
+      "summary": "Automatizar consultas repetitivas na interface do DANFEView usando reconhecimento de tela e OCR.",
+      "related": [
+        "FIS-012",
+        "FIS-013",
+        "XML-004"
+      ],
+      "evidence": "Inventário exportado do portfólio Claude; fonte não recuperada.",
+      "next_step": "Recuperar scripts e separar claramente automação de interface, OCR e regras de consulta."
+    },
+    {
+      "id": "FIS-012",
+      "name": "Monitor de tela com OCR para dados fiscais",
+      "category": "fiscal",
+      "development_status": "status não confirmado",
+      "code_status": "mencionado mas não recuperado",
+      "summary": "Monitoramento passivo da tela para extrair campos fiscais e exportá-los para Excel ou CSV.",
+      "related": [
+        "FIS-011",
+        "FIS-013"
+      ],
+      "evidence": "Inventário exportado do portfólio Claude; fonte não recuperada.",
+      "next_step": "Recuperar o código e confirmar campos capturados, gatilhos, precisão e tratamento de revisão manual."
+    },
+    {
+      "id": "FIS-013",
+      "name": "RPA para confirmação de pop-ups de ICMS",
+      "category": "fiscal",
+      "development_status": "status não confirmado",
+      "code_status": "mencionado mas não recuperado",
+      "summary": "Automatizar a confirmação de pop-ups de ICMS em visualizador de documentos fiscais.",
+      "related": [
+        "FIS-011",
+        "FIS-012"
+      ],
+      "evidence": "Inventário exportado do portfólio Claude; fonte não recuperada.",
+      "next_step": "Recuperar script e validar condições de tela, salvaguardas e comportamento em caso de dúvida."
+    },
+    {
+      "id": "FIS-014",
+      "name": "Monitor de bonificações",
+      "category": "fiscal",
+      "development_status": "parcialmente implementado",
+      "code_status": "mencionado mas não recuperado",
+      "summary": "Monitorar bonificações em sistema web por automação de navegador.",
+      "related": [],
+      "evidence": "Inventário exportado do portfólio Claude; fonte não recuperada.",
+      "next_step": "Recuperar projeto e confirmar fluxo de navegação, critérios de bonificação e persistência dos resultados."
+    },
+    {
+      "id": "FIS-015",
+      "name": "Consulta de retenções por código de serviço",
+      "category": "fiscal",
+      "development_status": "status não confirmado",
+      "code_status": "mencionado mas não recuperado",
+      "summary": "Consultar uma base JSON local de fornecedores por código de serviço e exibir informações de retenção tributária.",
+      "related": [
+        "FIS-016"
+      ],
+      "evidence": "Inventário exportado do portfólio Claude; fonte e base de dados não recuperadas.",
+      "next_step": "Recuperar código com dados sintéticos e documentar regras de retenção e estrutura da base."
+    },
+    {
+      "id": "XML-003",
+      "name": "Localizador de XML de CT-e por chave de acesso",
+      "category": "dados",
+      "development_status": "status não confirmado",
+      "code_status": "mencionado mas não recuperado",
+      "summary": "Ler chaves de acesso em planilhas e localizar XMLs correspondentes dentro de arquivos ZIP, incluindo busca por CT-e complementar.",
+      "related": [
+        "XML-002",
+        "XML-004"
+      ],
+      "evidence": "Inventário exportado do portfólio Claude; código não recuperado.",
+      "next_step": "Recuperar o script citado no inventário e testar busca em ZIPs aninhados com amostras sintéticas."
+    },
+    {
+      "id": "XML-004",
+      "name": "Comparação de CT-e com planilhas de referência",
+      "category": "dados",
+      "development_status": "status não confirmado",
+      "code_status": "mencionado mas não recuperado",
+      "summary": "Comparar resultados de consultas do DANFEView com arquivos de referência de frete para apoiar a conferência de CT-e.",
+      "related": [
+        "XML-002",
+        "XML-003",
+        "FIS-011"
+      ],
+      "evidence": "Inventário exportado do portfólio Claude; fonte não recuperada.",
+      "next_step": "Recuperar scripts e documentar campos, chaves de correspondência e divergências identificadas."
+    },
+    {
+      "id": "EXC-002",
+      "name": "Extração de grupo de UF em descrições de ICMS",
+      "category": "produtividade",
+      "development_status": "status não confirmado",
+      "code_status": "mencionado mas não recuperado",
+      "summary": "Macro VBA que identifica, em descrições de ICMS/ST, o grupo associado a uma UF informada e extrai os dados para novas colunas.",
+      "related": [],
+      "evidence": "Inventário exportado do portfólio Claude; macro não recuperada.",
+      "next_step": "Recuperar macro e validar siglas como palavras independentes, ambiguidades e preservação dos dados originais."
+    },
+    {
+      "id": "EXC-003",
+      "name": "Cobrança de rastreio às transportadoras",
+      "category": "produtividade",
+      "development_status": "funcional em desenvolvimento",
+      "code_status": "mencionado mas não recuperado",
+      "summary": "Macro VBA que envia cobranças de posição de entregas às transportadoras via Outlook a partir de planilha Excel.",
+      "related": [],
+      "evidence": "Inventário exportado do portfólio Claude; macro não recuperada.",
+      "next_step": "Recuperar código e validar filtros de atraso, destinatários, logs e tratamento de falhas do Outlook."
+    },
+    {
+      "id": "EXC-004",
+      "name": "Tratamento de planilha de compras com Google Apps Script",
+      "category": "produtividade",
+      "development_status": "parcialmente implementado",
+      "code_status": "mencionado mas não recuperado",
+      "summary": "Automatizar o tratamento da aba ativa do Google Sheets, consultando dados da aba COMPRAS e preenchendo campos por correspondência.",
+      "related": [],
+      "evidence": "Inventário exportado do portfólio Claude; script não recuperado.",
+      "next_step": "Recuperar script e validar cabeçalhos, correspondências e comportamento em abas distintas."
+    },
+    {
+      "id": "EXC-005",
+      "name": "Movimentação automática de parceiros para FINALIZADOS",
+      "category": "produtividade",
+      "development_status": "status não confirmado",
+      "code_status": "mencionado mas não recuperado",
+      "summary": "Mover registros da aba CADASTROS para FINALIZADOS quando o código do parceiro é preenchido, preservando dados e evitando duplicidade.",
+      "related": [],
+      "evidence": "Inventário exportado do portfólio Claude; script não recuperado.",
+      "next_step": "Recuperar script e testar gatilho, gravação confirmada, preservação de zeros à esquerda e edição em lote."
+    },
+    {
+      "id": "EXC-006",
+      "name": "Macro VBA db1 para limpeza de relatório fiscal",
+      "category": "produtividade",
+      "development_status": "status não confirmado",
+      "code_status": "mencionado mas não recuperado",
+      "summary": "Ordenar, formatar e limpar dados de relatórios fiscais no Excel.",
+      "related": [],
+      "evidence": "Inventário exportado do portfólio Claude; macro não recuperada.",
+      "next_step": "Recuperar macro e documentar regras de ordenação, limpeza e formatação."
+    },
+    {
+      "id": "FIS-016",
+      "name": "Consulta de CNPJs e regime tributário",
+      "category": "fiscal",
+      "development_status": "funcional em desenvolvimento",
+      "code_status": "mencionado mas não recuperado",
+      "summary": "Consultar múltiplas APIs públicas para obter razão social, situação cadastral e enquadramento tributário de CNPJs.",
+      "related": [
+        "FIS-015"
+      ],
+      "evidence": "Inventário exportado do portfólio Claude; fonte não recuperada.",
+      "next_step": "Recuperar código e validar fontes, contingência entre APIs e regras de classificação tributária."
+    },
+    {
+      "id": "AUT-001",
+      "name": "Consolidador de folha de pagamentos com OCR Gemini",
+      "category": "automacao",
+      "development_status": "funcional em desenvolvimento",
+      "code_status": "mencionado mas não recuperado",
+      "summary": "Aplicação HTML/JavaScript que consolida dados de PDFs de folha de pagamento usando visão da API Gemini e validações cruzadas.",
+      "related": [],
+      "evidence": "Inventário exportado do portfólio Claude; aplicação não recuperada.",
+      "next_step": "Recuperar código sanitizado e validar extração, retries, contagem de pagamentos e proteção de dados pessoais."
+    },
+    {
+      "id": "AUT-002",
+      "name": "Auditoria recorrente da caixa de entrada do Gmail",
+      "category": "automacao",
+      "development_status": "funcional em desenvolvimento",
+      "code_status": "mencionado mas não recuperado",
+      "summary": "Varrer pastas do Gmail em uma janela temporal, classificar e-mails em sete tipos e preparar resumo HTML por cenário no Make.",
+      "related": [
+        "AUT-003"
+      ],
+      "evidence": "Inventário exportado do portfólio Claude; fluxo e código não recuperados.",
+      "next_step": "Recuperar configuração exportável sem credenciais e documentar categorias, permissões OAuth e fluxo no Make."
+    },
+    {
+      "id": "AUT-003",
+      "name": "Monitoramento diário de tarefas fiscais no Notion",
+      "category": "automacao",
+      "development_status": "status não confirmado",
+      "code_status": "mencionado mas não recuperado",
+      "summary": "Consultar tarefas abertas no Notion e enviar resumos diários em HTML por e-mail via Make.",
+      "related": [
+        "AUT-002"
+      ],
+      "evidence": "Inventário exportado do portfólio Claude; configuração não recuperada.",
+      "next_step": "Recuperar cenário e confirmar conexão OAuth, filtros, agendamento e destinatários."
+    },
+    {
+      "id": "IA-005",
+      "name": "Gemini Ruby SDK Agent v2.1",
+      "category": "inteligencia-artificial",
+      "development_status": "planejado",
+      "code_status": "artefatos de especificação mencionados, implementação não recuperada",
+      "summary": "Especificação de SDK/agente Ruby para API Gemini, com foco em runtime determinístico, orquestração DAG, memória semântica e observabilidade.",
+      "related": [
+        "IA-001",
+        "IA-002",
+        "IA-003"
+      ],
+      "evidence": "Inventário exportado do portfólio Claude; há referência a PRD, especificação RSpec e blueprint, mas os artefatos não foram recuperados.",
+      "next_step": "Recuperar PRD e especificações e decidir se o projeto permanece como planejamento ou evolui para implementação."
+    },
+    {
+      "id": "AUT-004",
+      "name": "Reordenador de arquivos e pastas MP3",
+      "category": "automacao",
+      "development_status": "status não confirmado",
+      "code_status": "mencionado mas não recuperado",
+      "summary": "Script Python para renumerar sequencialmente arquivos e pastas MP3 com zeros à esquerda no Windows.",
+      "related": [],
+      "evidence": "Inventário exportado do portfólio Claude; código não recuperado.",
+      "next_step": "Recuperar script e validar ordenação, colisões de nomes e modo de simulação antes de renomear."
+    },
+    {
+      "id": "OUT-001",
+      "name": "Guia de bolso de periodontia",
+      "category": "outros",
+      "development_status": "funcional em desenvolvimento",
+      "code_status": "PDF e editáveis não recuperados",
+      "summary": "Cartões de referência em PDF para impressão e plastificação, baseados na classificação periodontal de 2017/2018.",
+      "related": [],
+      "evidence": "Inventário exportado do portfólio Claude; documentação registra versão 2 avaliada e ajustes solicitados para versão 3, mas os arquivos não foram recuperados.",
+      "next_step": "Decidir se o material deve permanecer no portfólio público e recuperar os arquivos; validar conteúdo com a fonte técnica original."
+    }
   ]
 }

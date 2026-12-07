@@ -52,11 +52,11 @@
     },
     {
       "id": "FIS-004",
-      "name": "Classificação do papel da DICOMP em NFS-e",
+      "name": "Classificação da participação de uma empresa em NFS-e",
       "category": "fiscal",
       "development_status": "em desenvolvimento",
       "code_status": "mencionado mas não recuperado",
-      "summary": "Classificação de documentos conforme participação como tomadora, prestadora ou nenhuma das duas.",
+      "summary": "Identificação da participação de cada parte no documento como tomadora, prestadora ou nenhuma das duas.",
       "related": [
         "FIS-001",
         "FIS-002",
@@ -71,7 +71,7 @@
       "category": "fiscal",
       "development_status": "parcialmente implementado",
       "code_status": "mencionado mas não recuperado",
-      "summary": "Organização de documentos por filial e data de emissão.",
+      "summary": "Organização de documentos por unidade e data de emissão.",
       "related": [
         "FIS-001"
       ],
@@ -84,18 +84,18 @@
       "category": "fiscal",
       "development_status": "em desenvolvimento",
       "code_status": "mencionado mas não recuperado",
-      "summary": "Comparação entre sistema interno e Portal Nacional usando Excel e Power Query.",
+      "summary": "Comparação entre um sistema de gestão e o Portal Nacional usando Excel e Power Query.",
       "related": [],
       "evidence": "Histórico de planilha e regras; arquivo não recuperado.",
       "next_step": "Recuperar planilha e documentar consulta e critérios."
     },
     {
       "id": "FIS-007",
-      "name": "Diagnóstico de certificado digital A1",
+      "name": "Diagnóstico de certificado digital no Windows",
       "category": "fiscal",
       "development_status": "experimental",
       "code_status": "mencionado mas não recuperado",
-      "summary": "Diagnóstico de certificado no Windows, provedor, contêiner e chave privada.",
+      "summary": "Diagnóstico da configuração e disponibilidade de certificado digital no Windows, sem expor material criptográfico.",
       "related": [
         "FIS-001"
       ],
@@ -204,7 +204,7 @@
       "category": "fiscal",
       "development_status": "funcional em desenvolvimento / uma variante com status não confirmado",
       "code_status": "mencionado mas não recuperado",
-      "summary": "Organização de PDFs de NFS-e em estrutura de pastas por ano, filial, mês, dia ou lote, com variantes descritas para navegador e pastas de rede.",
+      "summary": "Organização de PDFs de NFS-e em estrutura padronizada por período, unidade ou lote, com variantes descritas para navegador e diretórios compartilhados.",
       "related": [
         "FIS-009",
         "FIS-010",
@@ -219,7 +219,7 @@
       "category": "fiscal",
       "development_status": "funcional em desenvolvimento",
       "code_status": "mencionado mas não recuperado",
-      "summary": "Processamento de PDFs de NFS-e das pastas de lançamento e validação para gerar relatórios de conferência em Excel.",
+      "summary": "Processamento de PDFs de NFS-e de diferentes origens documentais para gerar relatórios de conferência em Excel.",
       "related": [
         "FIS-002",
         "FIS-008",
@@ -234,7 +234,7 @@
       "category": "fiscal",
       "development_status": "status não confirmado",
       "code_status": "mencionado mas não recuperado",
-      "summary": "Cruzar números de NFS-e de planilhas com arquivos MSG do Outlook e gerar relatórios formatados.",
+      "summary": "Cruzar números de NFS-e registrados em planilhas com mensagens exportadas do Outlook e gerar relatórios formatados.",
       "related": [
         "FIS-009"
       ],
@@ -243,11 +243,11 @@
     },
     {
       "id": "FIS-011",
-      "name": "Automação do DANFEView com PyAutoGUI e OCR",
+      "name": "Automação de visualizador fiscal com PyAutoGUI e OCR",
       "category": "fiscal",
       "development_status": "funcional em desenvolvimento",
       "code_status": "mencionado mas não recuperado",
-      "summary": "Automatizar consultas repetitivas na interface do DANFEView usando reconhecimento de tela e OCR.",
+      "summary": "Automatizar consultas repetitivas em uma interface de visualização de documentos fiscais usando reconhecimento de tela e OCR.",
       "related": [
         "FIS-012",
         "FIS-013",
@@ -276,7 +276,7 @@
       "category": "fiscal",
       "development_status": "status não confirmado",
       "code_status": "mencionado mas não recuperado",
-      "summary": "Automatizar a confirmação de pop-ups de ICMS em visualizador de documentos fiscais.",
+      "summary": "Automatizar interações com avisos de validação tributária em uma interface de documentos fiscais.",
       "related": [
         "FIS-011",
         "FIS-012"
@@ -286,11 +286,11 @@
     },
     {
       "id": "FIS-014",
-      "name": "Monitor de bonificações",
+      "name": "Monitor de informações comerciais",
       "category": "fiscal",
       "development_status": "parcialmente implementado",
       "code_status": "mencionado mas não recuperado",
-      "summary": "Monitorar bonificações em sistema web por automação de navegador.",
+      "summary": "Monitorar informações comerciais em sistema web por automação de navegador.",
       "related": [],
       "evidence": "Inventário exportado do portfólio Claude; fonte não recuperada.",
       "next_step": "Recuperar projeto e confirmar fluxo de navegação, critérios de bonificação e persistência dos resultados."
@@ -301,11 +301,11 @@
       "category": "fiscal",
       "development_status": "status não confirmado",
       "code_status": "mencionado mas não recuperado",
-      "summary": "Consultar uma base JSON local de fornecedores por código de serviço e exibir informações de retenção tributária.",
+      "summary": "Consultar uma base JSON local de cadastros por código de serviço e exibir informações de retenção tributária.",
       "related": [
         "FIS-016"
       ],
-      "evidence": "Inventário exportado do portfólio Claude; fonte e base de dados não recuperadas.",
+      "evidence": "Inventário exportado do portfólio Claude; fonte e base de cadastros não recuperadas.",
       "next_step": "Recuperar código com dados sintéticos e documentar regras de retenção e estrutura da base."
     },
     {
@@ -328,7 +328,7 @@
       "category": "dados",
       "development_status": "status não confirmado",
       "code_status": "mencionado mas não recuperado",
-      "summary": "Comparar resultados de consultas do DANFEView com arquivos de referência de frete para apoiar a conferência de CT-e.",
+      "summary": "Comparar resultados de consultas em uma interface de documentos fiscais com arquivos de referência logística para apoiar a conferência de CT-e.",
       "related": [
         "XML-002",
         "XML-003",
@@ -350,11 +350,11 @@
     },
     {
       "id": "EXC-003",
-      "name": "Cobrança de rastreio às transportadoras",
+      "name": "Automação de solicitações de atualização logística",
       "category": "produtividade",
       "development_status": "funcional em desenvolvimento",
       "code_status": "mencionado mas não recuperado",
-      "summary": "Macro VBA que envia cobranças de posição de entregas às transportadoras via Outlook a partir de planilha Excel.",
+      "summary": "Macro VBA que envia solicitações de atualização logística por e-mail, acionadas a partir de uma planilha Excel.",
       "related": [],
       "evidence": "Inventário exportado do portfólio Claude; macro não recuperada.",
       "next_step": "Recuperar código e validar filtros de atraso, destinatários, logs e tratamento de falhas do Outlook."
@@ -365,18 +365,18 @@
       "category": "produtividade",
       "development_status": "parcialmente implementado",
       "code_status": "mencionado mas não recuperado",
-      "summary": "Automatizar o tratamento da aba ativa do Google Sheets, consultando dados da aba COMPRAS e preenchendo campos por correspondência.",
+      "summary": "Automatizar o tratamento da aba ativa do Google Sheets, consultando dados de uma aba de referência e preenchendo campos por correspondência.",
       "related": [],
       "evidence": "Inventário exportado do portfólio Claude; script não recuperado.",
       "next_step": "Recuperar script e validar cabeçalhos, correspondências e comportamento em abas distintas."
     },
     {
       "id": "EXC-005",
-      "name": "Movimentação automática de parceiros para FINALIZADOS",
+      "name": "Movimentação automática de registros entre planilhas",
       "category": "produtividade",
       "development_status": "status não confirmado",
       "code_status": "mencionado mas não recuperado",
-      "summary": "Mover registros da aba CADASTROS para FINALIZADOS quando o código do parceiro é preenchido, preservando dados e evitando duplicidade.",
+      "summary": "Mover registros entre abas de uma planilha quando um campo de identificação é preenchido, preservando dados e evitando duplicidade.",
       "related": [],
       "evidence": "Inventário exportado do portfólio Claude; script não recuperado.",
       "next_step": "Recuperar script e testar gatilho, gravação confirmada, preservação de zeros à esquerda e edição em lote."
@@ -422,7 +422,7 @@
       "category": "automacao",
       "development_status": "funcional em desenvolvimento",
       "code_status": "mencionado mas não recuperado",
-      "summary": "Varrer pastas do Gmail em uma janela temporal, classificar e-mails em sete tipos e preparar resumo HTML por cenário no Make.",
+      "summary": "Classificar e-mails do Gmail por regras configuráveis e preparar resumos HTML automatizados via Make.",
       "related": [
         "AUT-003"
       ],
@@ -435,7 +435,7 @@
       "category": "automacao",
       "development_status": "status não confirmado",
       "code_status": "mencionado mas não recuperado",
-      "summary": "Consultar tarefas abertas no Notion e enviar resumos diários em HTML por e-mail via Make.",
+      "summary": "Consultar registros de tarefas no Notion e enviar resumos periódicos em HTML por e-mail via Make.",
       "related": [
         "AUT-002"
       ],

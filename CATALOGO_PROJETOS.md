@@ -57,76 +57,6 @@ Inventário preliminar consolidado em 07/12/2026. Não representa confirmação 
 - **Limitação:** confirmar se é ferramenta reutilizável ou script pontual. Nunca armazenar material secreto.
 - **Relacionado:** FIS-001.
 
-## Dados e XML
-
-### XML-001 — Base fiscal estruturada de XML
-- **Desenvolvimento:** planejado.
-- **Código:** não identificado.
-- **Objetivo:** estruturar XMLs fiscais em base consultável, com organização e consultas semelhantes a SQL.
-- **Limitação:** escopo documental, esquema, banco e consultas ainda indefinidos.
-
-### XML-002 — Base de dados de CT-e
-- **Desenvolvimento:** em desenvolvimento / preparação.
-- **Código:** não identificado.
-- **Objetivo:** base fiscal consultável a partir de arquivos ZIP contendo XMLs de CT-e.
-- **Limitação:** código, esquema, ingestão e consultas não recuperados.
-- **Relacionado:** XML-001.
-
-## Excel e produtividade
-
-### EXC-001 — Extração de dados fiscais de PDF para Excel
-- **Desenvolvimento:** planejado.
-- **Código:** não identificado.
-- **Objetivo:** extrair número da nota, emissão, série, chave de acesso e valor de documentos PDF para planilha.
-- **Limitação:** layouts, OCR e validações ainda precisam ser definidos.
-
-## Inteligência artificial e agentes
-
-### IA-001 — MUSE como assistente pessoal
-- **Desenvolvimento:** em desenvolvimento / configuração.
-- **Código:** não identificado.
-- **Objetivo:** configurar o MUSE como assistente pessoal para memória, organização, pesquisa e tarefas cotidianas.
-- **Limitação:** integrações discutidas não estão todas confirmadas como operacionais.
-
-### IA-002 — Memória pessoal independente de IA
-- **Desenvolvimento:** planejamento arquitetural.
-- **Código:** não identificado.
-- **Objetivo:** memória portátil acessível por diferentes IAs, independente de modelo/provedor e com custo zero ou mínimo.
-- **Limitação:** armazenamento, sincronização, acesso e política de atualização ainda precisam ser definidos.
-- **Relacionados:** IA-001, IA-003.
-
-### IA-003 — Biblioteca de skills interoperáveis para agentes
-- **Desenvolvimento:** pesquisa / experimental.
-- **Código:** não identificado.
-- **Objetivo:** identificar, adaptar e organizar skills reutilizáveis para agentes.
-- **Limitação:** compatibilidade com MUSE e execução de skills externas não confirmadas.
-- **Relacionados:** IA-001, IA-002.
-
-### IA-004 — Integrações e automações com agentes de IA
-- **Desenvolvimento:** pesquisa / planejado.
-- **Código:** não identificado.
-- **Objetivo:** explorar integrações entre modelos de IA, mensageria, planilhas e ferramentas de automação.
-- **Tecnologias investigadas:** Gemini API, Telegram, Google Sheets, Make.com e WAHA.
-- **Limitação:** pesquisa e planejamento não equivalem a implantação.
-- **Relacionados:** IA-001, IA-003.
-
-## Itens não cadastrados como projetos independentes
-- Power Query de conferência e relatórios fiscais foram consolidados nos registros correspondentes.
-- Organização de XMLs permanece como escopo associado até confirmação de autonomia.
-- PyAutoGUI, DANFE View e ferramentas pesquisadas não foram classificados como projetos próprios concluídos.
-- Simuladores tributários e macros VBA não foram identificados com evidência suficiente.
-- Agentes e repositórios apenas pesquisados não são tratados como sistemas implementados.
-
-## Próximas revisões
-1. Recuperar fontes dos projetos NFS-e.
-2. Confirmar se FIS-004 e FIS-005 são módulos de FIS-001.
-3. Definir arquitetura de XML-001 e XML-002.
-4. Atualizar estados somente após inspeção e teste dos arquivos.
-
-## Projetos incorporados do inventário Claude
-
-Foram incorporados 22 registros novos. Os detalhes abaixo refletem o inventário exportado, não uma recuperação ou validação dos códigos-fonte.
-
 ### FIS-008 — Organizador de PDFs de NFS-e
 - Organiza PDFs em uma estrutura padronizada por período, unidade ou lote. O inventário Claude descreve uma variante em navegador (PRJ-002) e outra para diretórios compartilhados (PRJ-003); foram consolidadas provisoriamente por possível duplicidade. Código não recuperado.
 - **Código-fonte:** não recuperado nesta importação.
@@ -159,6 +89,25 @@ Foram incorporados 22 registros novos. Os detalhes abaixo refletem o inventário
 - Consulta uma base JSON local de cadastros por código de serviço e exibe informações de retenção tributária.
 - **Código-fonte:** não recuperado nesta importação.
 
+### FIS-016 — Consulta de CNPJs e regime tributário
+- Consulta APIs públicas para obter razão social, situação cadastral e enquadramento tributário de CNPJs.
+- **Código-fonte:** não recuperado nesta importação.
+
+## Dados e XML
+
+### XML-001 — Base fiscal estruturada de XML
+- **Desenvolvimento:** planejado.
+- **Código:** não identificado.
+- **Objetivo:** estruturar XMLs fiscais em base consultável, com organização e consultas semelhantes a SQL.
+- **Limitação:** escopo documental, esquema, banco e consultas ainda indefinidos.
+
+### XML-002 — Base de dados de CT-e
+- **Desenvolvimento:** em desenvolvimento / preparação.
+- **Código:** não identificado.
+- **Objetivo:** base fiscal consultável a partir de arquivos ZIP contendo XMLs de CT-e.
+- **Limitação:** código, esquema, ingestão e consultas não recuperados.
+- **Relacionado:** XML-001.
+
 ### XML-003 — Localizador de XML de CT-e por chave de acesso
 - Lê chaves em planilhas e localiza XMLs correspondentes dentro de ZIPs, inclusive com busca por CT-e complementar.
 - **Código-fonte:** não recuperado nesta importação.
@@ -166,6 +115,14 @@ Foram incorporados 22 registros novos. Os detalhes abaixo refletem o inventário
 ### XML-004 — Comparação de CT-e com planilhas de referência
 - Compara resultados de consultas em uma interface de documentos fiscais com arquivos de referência logística.
 - **Código-fonte:** não recuperado nesta importação.
+
+## Excel e produtividade
+
+### EXC-001 — Extração de dados fiscais de PDF para Excel
+- **Desenvolvimento:** planejado.
+- **Código:** não identificado.
+- **Objetivo:** extrair número da nota, emissão, série, chave de acesso e valor de documentos PDF para planilha.
+- **Limitação:** layouts, OCR e validações ainda precisam ser definidos.
 
 ### EXC-002 — Extração de grupo de UF em descrições de ICMS
 - Macro VBA para identificar o grupo associado a uma UF em descrições de ICMS/ST e extrair os dados para novas colunas.
@@ -187,9 +144,7 @@ Foram incorporados 22 registros novos. Os detalhes abaixo refletem o inventário
 - Ordena, formata e limpa dados de relatórios fiscais no Excel.
 - **Código-fonte:** não recuperado nesta importação.
 
-### FIS-016 — Consulta de CNPJs e regime tributário
-- Consulta APIs públicas para obter razão social, situação cadastral e enquadramento tributário de CNPJs.
-- **Código-fonte:** não recuperado nesta importação.
+## Automação
 
 ### AUT-001 — Consolidador de folha de pagamentos com OCR Gemini
 - Aplicação HTML/JavaScript que consolida dados de PDFs de folha usando visão da API Gemini e validações cruzadas.
@@ -203,15 +158,58 @@ Foram incorporados 22 registros novos. Os detalhes abaixo refletem o inventário
 - Consulta registros de tarefas no Notion e envia resumos periódicos em HTML por e-mail via Make.
 - **Código-fonte:** não recuperado nesta importação.
 
-### IA-005 — Gemini Ruby SDK Agent v2.1
-- Projeto planejado de SDK/agente Ruby para Gemini, com PRD, especificação RSpec e blueprint mencionados, ainda não recuperados.
-- **Código-fonte:** não recuperado nesta importação.
-
 ### AUT-004 — Reordenador de arquivos e pastas MP3
 - Script Python para renumerar arquivos e pastas MP3 com zeros à esquerda no Windows.
 - **Código-fonte:** não recuperado nesta importação.
 
-### Consolidações e equivalências identificadas
+## Inteligência artificial e agentes
+
+### IA-001 — MUSE como assistente pessoal
+- **Desenvolvimento:** em desenvolvimento / configuração.
+- **Código:** não identificado.
+- **Objetivo:** configurar o MUSE como assistente pessoal para memória, organização, pesquisa e tarefas cotidianas.
+- **Limitação:** integrações discutidas não estão todas confirmadas como operacionais.
+
+### IA-002 — Memória pessoal independente de IA
+- **Desenvolvimento:** planejamento arquitetural.
+- **Código:** não identificado.
+- **Objetivo:** memória portátil acessível por diferentes IAs, independente de modelo/provedor e com custo zero ou mínimo.
+- **Limitação:** armazenamento, sincronização, acesso e política de atualização ainda precisam ser definidos.
+- **Relacionados:** IA-001, IA-003.
+
+### IA-003 — Biblioteca de skills interoperáveis para agentes
+- **Desenvolvimento:** pesquisa / experimental.
+- **Código:** não identificado.
+- **Objetivo:** identificar, adaptar e organizar skills reutilizáveis para agentes.
+- **Limitação:** compatibilidade com MUSE e execução de skills externas não confirmadas.
+- **Relacionados:** IA-001, IA-002.
+
+### IA-004 — Integrações e automações com agentes de IA
+- **Desenvolvimento:** pesquisa / planejado.
+- **Código:** não identificado.
+- **Objetivo:** explorar integrações entre modelos de IA, mensageria, planilhas e ferramentas de automação.
+- **Tecnologias investigadas:** Gemini API, Telegram, Google Sheets, Make.com e WAHA.
+- **Limitação:** pesquisa e planejamento não equivalem a implantação.
+- **Relacionados:** IA-001, IA-003.
+
+### IA-005 — Gemini Ruby SDK Agent v2.1
+- Projeto planejado de SDK/agente Ruby para Gemini, com PRD, especificação RSpec e blueprint mencionados, ainda não recuperados.
+- **Código-fonte:** não recuperado nesta importação.
+
+## Itens não cadastrados como projetos independentes
+- Power Query de conferência e relatórios fiscais foram consolidados nos registros correspondentes.
+- Organização de XMLs permanece como escopo associado até confirmação de autonomia.
+- PyAutoGUI, visualizadores fiscais e ferramentas pesquisadas não foram classificados como projetos próprios concluídos.
+- Simuladores tributários e macros VBA não foram identificados com evidência suficiente.
+- Agentes e repositórios apenas pesquisados não são tratados como sistemas implementados.
+
+## Próximas revisões
+1. Recuperar fontes dos projetos NFS-e.
+2. Confirmar se FIS-004 e FIS-005 são módulos de FIS-001.
+3. Definir arquitetura de XML-001 e XML-002.
+4. Atualizar estados somente após inspeção e teste dos arquivos.
+
+## Consolidações e equivalências identificadas
 - Claude PRJ-001 foi identificado como equivalente ao FIS-001 (Downloader de NFS-e pelo ADN); informações consolidadas no registro existente.
 - Claude PRJ-012 foi identificado como equivalente ao XML-002 (Base de dados de CT-e); informações consolidadas no registro existente.
 - Claude PRJ-002 e PRJ-003 descrevem organizadores de PDFs de NFS-e com possível sobreposição. Foram reunidos provisoriamente em FIS-008, pendente de inspeção dos códigos.

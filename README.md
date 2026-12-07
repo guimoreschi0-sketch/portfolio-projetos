@@ -16,3 +16,8 @@ Inventário inicial consolidado a partir do histórico disponível em 07/12/2026
 Não publique certificados, chaves privadas, tokens, senhas, arquivos de ambiente reais, XMLs/PDFs fiscais reais, CNPJs/CPFs ou dados de clientes e fornecedores. Use exemplos fictícios e dados sintéticos.
 
 Antes de cadastrar um projeto, consulte o catálogo e siga INSTRUCOES_IA.md. Componentes relacionados não devem ser artificialmente contados como projetos independentes.
+
+
+## Inventário
+
+O catálogo contém **36 projetos** após a integração de inventários de diferentes assistentes. A importação do Claude adicionou 22 registros e consolidou dois equivalentes; nenhum código-fonte foi publicado nessa etapa.
